@@ -2,7 +2,7 @@
 
 An implementation of the [NSE India VIX methodology](https://www1.nseindia.com/content/indices/white_paper_IndiaVIX.pdf) from scratch in R.
 
-India VIX is a volatility index based on NIFTY 50 Index Option prices. It measures the market's expectation of volatility over the next 30 calendar days. This repo implements the full NSE calculation methodology — including mid-quote estimation, cubic spline interpolation for illiquid strikes, and two-expiry interpolation — without relying on any external volatility library.
+India VIX is a volatility index based on NIFTY 50 Index Option prices. It measures the market's expectation of volatility over the next 30 calendar days. This repo implements the full NSE calculation methodology, including mid-quote estimation, cubic spline interpolation for illiquid strikes, and two-expiry interpolation, without relying on any external volatility library.
 
 ## Verification
 
@@ -22,15 +22,15 @@ $$\sigma^2 = \frac{2}{T} \sum \frac{\Delta K_i}{K_i^2} e^{RT} Q(K_i) - \frac{1}{
 
 Key implementation decisions:
 
-**Mid-quote estimation** — For each strike, the mid-quote is calculated as the average of bid and ask prices. Where bid-ask spread exceeds 30%, the mid-quote is replaced with a cubic spline interpolation from neighbouring strikes. This follows NSE's approach to handle illiquid far OTM options where wide spreads distort the variance calculation.
+**Mid-quote estimation** : For each strike, the mid-quote is calculated as the average of bid and ask prices. Where bid-ask spread exceeds 30%, the mid-quote is replaced with a cubic spline interpolation from neighbouring strikes. This follows NSE's approach to handle illiquid far OTM options where wide spreads distort the variance calculation.
 
-**Cubic spline interpolation** — Natural cubic spline is used (not linear) to preserve the smooth convex shape of the volatility smile across strikes. Linear interpolation would introduce kinks that bias the sigma estimate.
+**Cubic spline interpolation** : Natural cubic spline is used (not linear) to preserve the smooth convex shape of the volatility smile across strikes. Linear interpolation would introduce kinks that bias the sigma estimate.
 
-**Boundary deltaK handling** — For the highest and lowest strikes, deltaK is calculated as the distance to the single adjacent strike rather than the standard half-distance formula. This prevents underweighting of boundary strikes.
+**Boundary deltaK handling** : For the highest and lowest strikes, deltaK is calculated as the distance to the single adjacent strike rather than the standard half-distance formula. This prevents underweighting of boundary strikes.
 
-**Two-expiry interpolation** — VIX uses near-month and next-month options to interpolate a constant 30-day implied volatility. This removes expiry-specific effects and produces a consistent time series.
+**Two-expiry interpolation** : VIX uses near-month and next-month options to interpolate a constant 30-day implied volatility. This removes expiry-specific effects and produces a consistent time series.
 
-**Risk-free rate** — MIBOR is used as the risk-free rate, consistent with NSE methodology. Near-month uses 1-month MIBOR, next-month uses 3-month MIBOR.
+**Risk-free rate** : MIBOR is used as the risk-free rate, consistent with NSE methodology. Near-month uses 1-month MIBOR, next-month uses 3-month MIBOR.
 
 ## Usage
 
