@@ -12,8 +12,8 @@ Implementation verified against NSE published values:
 |------|-------------------|---------------|
 | June 15, 2022 | 22.01 | 22.1475	 |
 
-Small differences are expected due to real-time vs end-of-day options data.
-
+> Difference likely attributable to options data snapshot timing, NSE computes VIX continuously using real-time bid/ask; this implementation uses end-of-day downloaded CSV which captures a single snapshot.
+> 
 ## Methodology
 
 The India VIX formula follows the CBOE VIX methodology adapted for Indian markets:
